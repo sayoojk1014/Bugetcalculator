@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Budget Calcultor</title>
+  <!-- favicon -->
+  <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/5848/5848033.png" type="image/x-icon">
+  <!-- bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <!-- fontawesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <!-- google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epunda+Slab:ital,wght@0,300..900;1,300..900&family=Imperial+Script&family=Monsieur+La+Doulaise&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap"
+    rel="stylesheet">
+    <!-- graph -->
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<!-- <body style="background-image: url(https://i.pinimg.com/1200x/07/86/8a/07868a0e07ca38ef586d6b2a8339dab6.jpg); background-position: top;"> -->
+    <header class="d-flex align-items-center justify-content-between bg-white px-3 px-md-5" style="height: 65px;">
+  
+  <div class="d-flex align-items-center">
+    <img style="height: 40px;" src="https://cdn-icons-png.flaticon.com/512/5848/5848033.png" alt="logo">
+    <h1 class="m-0 ms-2" 
+        style="color: #050505; font-family: 'Times New Roman', Times, serif; font-size: clamp(14px, 3vw, 24px);">
+      Savings Shield
+    </h1>
+  </div>
+
+  <ul class="d-flex align-items-center fs-6 m-0 p-0">
+    <li class="mx-2 list-unstyled">
+      <a href="./register.html" style="color: #020202; text-decoration: none;">Register</a>
+    </li>
+    <li class="mx-2 list-unstyled">
+      <button onclick="logout()" style="color: #090909; text-decoration: none; padding: 7px 10px; border-radius: 20px; background-color: transparent; border:2px solid #bb7f82;">
+         Logout
+      </button>
+    </li>
+  </ul>
+</header>
+    <div class="row d-flex" style="display: flex;">
+        <h1 id="welcome" style="text-align: center; font-family: Georgia, 'Times New Roman', Times, serif; color: #020202;">Welcome</h1>
+     
+        <div class="col-6 flex-col">
+           <form style="border: 2px solid transparent; box-shadow:  5px 5px 10px #fdfdfc,
+             -5px -5px 10px #ede1e4; width: 400px; padding: 50px; margin: 25px 150px;">
+  <div class="mb-3">
+    <input type="text" class="form-control" id="incometype" style="border-color: #bb7f82; border-radius: 20px; background-color: transparent;" placeholder="Income Type">
+  </div>
+  <div class="mb-3">
+    <input type="number" class="form-control" id="income" style="border-color: #bb7f82; border-radius: 20px; background-color: transparent;" placeholder="Amount">
+  </div>
+  <button onclick="incomee()" type="button" style="margin-left: 35%; padding: 9px 15px; border: 2px solid #1d04f6; border-radius: 20px; color: #a96461; background-color: transparent; width: 90px;">Add</button>
+</form> 
+        </div>
+
+        <div class="col-6 flex-col">
+                 <form style="border: 2px solid transparent; box-shadow:  5px 5px 10px #ede1e4,
+             -5px -5px 10px #ede1e4; width: 400px; padding: 50px; margin: 25px 150px;">
+  <div class="mb-3">
+    <input type="text" class="form-control" id="expencetype" style="border-color: #bb7f82; border-radius: 20px; background-color: transparent;" placeholder="Expense Type">
+  </div>
+  <div class="mb-3">
+    <input type="number" class="form-control" id="expence" style="border-color: #bb7f82; border-radius: 20px; background-color: transparent;" placeholder="Amount">
+  </div>
+  <button onclick="expencee()" type="button" style="margin-left: 35%; padding: 9px 15px; border: 2px solid #0635f5; border-radius: 20px; color: #a96461; background-color: transparent;">Submit</button>
+</form> 
+</div>
+ <div class="col-6">
+        <!-- <div style="box-shadow: 5px 5px 10px #ede1e4, -5px -5px 10px #ede1e4; margin-left: 0px; margin-top: 50px; width: 400px; padding: 20px;"> -->
+            <div id="iresult" class="mb-3" style="color: #a96461;"></div>
+              <!-- <div class="col-12 text-center">
+        <h2 style="color: #030303; ">Income vs Expense</h2>
+        <canvas id="budgetChart" width="30" height="30"></canvas>
+      </div>  -->
+        </div>
+    </div> -
+    </div>
+    <div class="row">
+        <div class="col-6">
+            <table class="table table-bordered text-center">
+                <h2 class="text-center" style="color: #0a0a0a;">All Income</h2>
+                <thead>
+                    <tr>
+                <th style="color: #070707;">Date</th>
+                <th style="color: #0b0b0b;">Type</th>
+                <th style="color: #060606;">Amount</th>
+                </tr>   
+                </thead>
+                <tbody id="allIncome"></tbody>                    
+            </table>
+        </div>
+        <div class="col-6 ">
+            <table class="table table-bordered text-center">
+                <h2 class="text-center" style="color: #040404;">All Expense</h2>
+                <thead>
+                    <tr>
+                <th style="color: #040404;">Date</th>
+                <th style="color: #050505;">Type</th>
+                <th style="color: #000;;">Amount</th>
+                <th style="color: #000;">Balance</th>
+                </tr>   
+                </thead>
+                <tbody id="allExpense"></tbody>                    
+            </table>
+        </div>
+    </div>
+
+    <!-- Graph Section -->
+    <!-- <div class="row mt-4">
+      <div class="col-12 text-center">
+        <h2 style="color: #a96461;">Income vs Expense</h2>
+        <canvas id="budgetChart" width="400" height="200"></canvas>
+      </div>
+    </div> -->
+
+    <script>
+     const loggedInUser = localStorage.getItem("loggedInUser");
+
+// Check if username exists
+if(loggedInUser && loggedInUser !== "null") {
+    document.getElementById("welcome").innerText =` Welcome, ${loggedInUser}!;`
+} else {
+    window.location.href = 'login.html';
+}
+
+// Totals for chart
+let totalIncome = 0;
+let totalExpense = 0;
+
+// Chart.js setup (bar chart)
+const ctx = document.getElementById("budgetChart").getContext("2d");
+let budgetChart = new Chart(ctx, {
+    type: "bar",
+    data: {
+        labels: ["Income", "Expense"],
+        datasets: [{
+            label: "Amount",
+            data: [totalIncome, totalExpense],
+            backgroundColor: ["#a96461", "#bb7f82"]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+
+// Function to update chart
+function updateChart() {
+    budgetChart.data.datasets[0].data = [totalIncome, totalExpense];
+    budgetChart.update();
+}
+
+function incomee(){
+    const incomeDetails={
+        incomeType: incometype.value,
+        Income: Number(income.value)
+    }
+    if(!incomeDetails.incomeType || !incomeDetails.Income){
+        alert("Please fill the form");
+        return;
+    }
+
+    let amount = Number(localStorage.getItem(incomeDetails.incomeType)) || 0;
+    amount += incomeDetails.Income;
+    localStorage.setItem(incomeDetails.incomeType, amount);
+
+    alert("Income added successfully");
+    // iresult.innerHTML = `<h3 style="text-align:center; color:#a96461;">Income Summary</h3>${incomeDetails.incomeType}: ${amount};`
+
+    const allIncome = document.getElementById("allIncome");
+    const now = new Date();
+    const dateStr = now.toLocaleString(); 
+    const row = document.createElement("tr");
+    row.innerHTML = `<td style="color: #bb7f82;">${dateStr}</td>
+                     <td style="color: #bb7f82;">${incomeDetails.incomeType}</td>
+                     <td style="color: #bb7f82;">₹${incomeDetails.Income}</td>`;
+    allIncome.appendChild(row);
+
+    totalIncome += incomeDetails.Income;
+    updateChart();
+
+    incometype.value='';
+    income.value='';
+}
+
+function expencee(){
+    let expenceType=expencetype.value;
+    let Expence=Number(expence.value);
+    if(!expenceType||!Expence){
+        alert("Please fill the form");
+        return;
+    }
+
+    let incomeAmount = Number(localStorage.getItem(expenceType)) || 0;
+    if (Expence > incomeAmount + totalIncome - totalExpense) {
+        alert("Insufficient balance");
+        return;
+    }
+
+    let balance = incomeAmount + totalIncome - totalExpense - Expence;
+    localStorage.setItem(expenceType, balance);
+
+    // iresult.innerHTML =` <h3 style="text-align:center; color:#a96461;">Expense Summary</h3>${expenceType}:${Expence} <p>Balance:${balance}</p>;`
+
+    const allExpense = document.getElementById("allExpense");
+    const now = new Date();
+    const dateStr = now.toLocaleString(); 
+    const row = document.createElement("tr");
+    row.innerHTML = `<td style="color: #bb7f82;">${dateStr}</td>
+                     <td style="color: #bb7f82;">${expenceType}</td>
+                     <td style="color: #bb7f82;">₹${Expence}</td>
+                     <td style="color: #bb7f82;">₹${balance}</td>`;
+    allExpense.appendChild(row);
+
+    totalExpense += Expence;
+    updateChart();
+
+    expencetype.value="";
+    expence.value='';
+}
+
+function logout(){
+    localStorage.clear()
+    window.location.href='./login.html'
+}
+    </script>
+    <style>
+        @media(max-width:400px){
+   .row {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .col-6,
+  .col {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  form {
+    width: 90% !important;       /* responsive width */
+    max-width: 350px !important;  /* never too wide */
+    margin: 10px auto !important; /* centers form horizontally */
+    padding: 25px !important;
+    border: 2px solid transparent;
+    box-shadow:  5px 5px 10px #ede1e4, -5px -5px 10px #ede1e4 !important;
+     border-radius: 15px;
+  }
+
+        }
+    </style>
+</body>
+</html>
